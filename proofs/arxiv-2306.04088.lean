@@ -37,6 +37,19 @@ theorem four_cop {b : ℕ} (h : ¬ 2 ∣ b) : Nat.Coprime 4 b := by
   have : Nat.Coprime 2 b := (Nat.Prime.coprime_iff_not_dvd Nat.prime_two).2 h
   simpa using Nat.Coprime.pow_left 2 this
 
+theorem cm {m b : ℕ} (h : m = 1 ∨ (m = 2 ∧ ¬ 2 ∣ b) ∨ (m = 3 ∧ ¬ 3 ∣ b) ∨ (m = 5 ∧ ¬ 5 ∣ b) ∨
+    (m = 4 ∧ ¬ 2 ∣ b)) : Nat.Coprime m b := by
+  rcases h with rfl | ⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, h⟩
+  exacts [Nat.coprime_one_left _, (Nat.Prime.coprime_iff_not_dvd Nat.prime_two).2 h,
+    (Nat.Prime.coprime_iff_not_dvd Nat.prime_three).2 h,
+    (Nat.Prime.coprime_iff_not_dvd Nat.prime_five).2 h, four_cop h]
+
+theorem nd5 {p b : ℕ} (hp : p.Prime) (h : (0 < b ∧ b < p) ∨ (p < b ∧ b < 2 * p) ∨
+    (2 * p < b ∧ b < 3 * p) ∨ (3 * p < b ∧ b < 4 * p) ∨ (4 * p < b ∧ b < 5 * p)) : ¬ p ∣ b := by
+  rcases h with h | h | h | h | h
+  exacts [nd hp 0 (by omega) (by omega), nd hp 1 (by omega) (by omega),
+    nd hp 2 (by omega) (by omega), nd hp 3 (by omega) (by omega), nd hp 4 (by omega) (by omega)]
+
 /-- Row-wise description of a labeling of `P₂ × Pₙ`. -/
 theorem of_rows (n : ℕ) (g : ℕ → ℕ → ℕ)
     (hinj : ∀ r c r' c', r < 2 → c < n → r' < 2 → c' < n → g r c = g r' c' → r = r' ∧ c = c')
@@ -97,28 +110,28 @@ theorem gen_ok (p : ℕ) (hp : p.Prime) (h7 : 7 ≤ p) :
       | omega
       | (first
         | exact c_succ (by omega)
-        | exact c_addp hp (by omega) (by (first | exact nd hp 0 (by omega) (by omega) | exact nd hp 1 (by omega) (by omega) | exact nd hp 2 (by omega) (by omega) | exact nd hp 3 (by omega) (by omega) | exact nd hp 4 (by omega) (by omega)))
-        | exact sp 1 hp (by omega) (by (first | exact Nat.coprime_one_left _ | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_two).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_three).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_five).2 (by omega) | exact four_cop (by omega))) (by (first | exact nd hp 0 (by omega) (by omega) | exact nd hp 1 (by omega) (by omega) | exact nd hp 2 (by omega) (by omega) | exact nd hp 3 (by omega) (by omega) | exact nd hp 4 (by omega) (by omega)))
-        | exact sp 2 hp (by omega) (by (first | exact Nat.coprime_one_left _ | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_two).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_three).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_five).2 (by omega) | exact four_cop (by omega))) (by (first | exact nd hp 0 (by omega) (by omega) | exact nd hp 1 (by omega) (by omega) | exact nd hp 2 (by omega) (by omega) | exact nd hp 3 (by omega) (by omega) | exact nd hp 4 (by omega) (by omega)))
-        | exact sp 3 hp (by omega) (by (first | exact Nat.coprime_one_left _ | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_two).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_three).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_five).2 (by omega) | exact four_cop (by omega))) (by (first | exact nd hp 0 (by omega) (by omega) | exact nd hp 1 (by omega) (by omega) | exact nd hp 2 (by omega) (by omega) | exact nd hp 3 (by omega) (by omega) | exact nd hp 4 (by omega) (by omega)))
-        | exact sp 4 hp (by omega) (by (first | exact Nat.coprime_one_left _ | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_two).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_three).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_five).2 (by omega) | exact four_cop (by omega))) (by (first | exact nd hp 0 (by omega) (by omega) | exact nd hp 1 (by omega) (by omega) | exact nd hp 2 (by omega) (by omega) | exact nd hp 3 (by omega) (by omega) | exact nd hp 4 (by omega) (by omega)))
-        | exact sp0 1 (by omega) (by (first | exact Nat.coprime_one_left _ | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_two).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_three).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_five).2 (by omega) | exact four_cop (by omega)))
-        | exact sp0 2 (by omega) (by (first | exact Nat.coprime_one_left _ | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_two).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_three).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_five).2 (by omega) | exact four_cop (by omega)))
-        | exact sp0 3 (by omega) (by (first | exact Nat.coprime_one_left _ | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_two).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_three).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_five).2 (by omega) | exact four_cop (by omega)))
-        | exact sp0 4 (by omega) (by (first | exact Nat.coprime_one_left _ | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_two).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_three).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_five).2 (by omega) | exact four_cop (by omega)))
-        | exact sp0 5 (by omega) (by (first | exact Nat.coprime_one_left _ | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_two).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_three).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_five).2 (by omega) | exact four_cop (by omega))))
+        | exact c_addp hp (by omega) (nd5 hp (by omega))
+        | exact sp 1 hp (by omega) (cm (by omega)) (nd5 hp (by omega))
+        | exact sp 2 hp (by omega) (cm (by omega)) (nd5 hp (by omega))
+        | exact sp 3 hp (by omega) (cm (by omega)) (nd5 hp (by omega))
+        | exact sp 4 hp (by omega) (cm (by omega)) (nd5 hp (by omega))
+        | exact sp0 1 (by omega) (cm (by omega))
+        | exact sp0 2 (by omega) (cm (by omega))
+        | exact sp0 3 (by omega) (cm (by omega))
+        | exact sp0 4 (by omega) (cm (by omega))
+        | exact sp0 5 (by omega) (cm (by omega)))
       | (apply Nat.Coprime.symm; (first
         | exact c_succ (by omega)
-        | exact c_addp hp (by omega) (by (first | exact nd hp 0 (by omega) (by omega) | exact nd hp 1 (by omega) (by omega) | exact nd hp 2 (by omega) (by omega) | exact nd hp 3 (by omega) (by omega) | exact nd hp 4 (by omega) (by omega)))
-        | exact sp 1 hp (by omega) (by (first | exact Nat.coprime_one_left _ | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_two).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_three).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_five).2 (by omega) | exact four_cop (by omega))) (by (first | exact nd hp 0 (by omega) (by omega) | exact nd hp 1 (by omega) (by omega) | exact nd hp 2 (by omega) (by omega) | exact nd hp 3 (by omega) (by omega) | exact nd hp 4 (by omega) (by omega)))
-        | exact sp 2 hp (by omega) (by (first | exact Nat.coprime_one_left _ | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_two).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_three).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_five).2 (by omega) | exact four_cop (by omega))) (by (first | exact nd hp 0 (by omega) (by omega) | exact nd hp 1 (by omega) (by omega) | exact nd hp 2 (by omega) (by omega) | exact nd hp 3 (by omega) (by omega) | exact nd hp 4 (by omega) (by omega)))
-        | exact sp 3 hp (by omega) (by (first | exact Nat.coprime_one_left _ | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_two).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_three).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_five).2 (by omega) | exact four_cop (by omega))) (by (first | exact nd hp 0 (by omega) (by omega) | exact nd hp 1 (by omega) (by omega) | exact nd hp 2 (by omega) (by omega) | exact nd hp 3 (by omega) (by omega) | exact nd hp 4 (by omega) (by omega)))
-        | exact sp 4 hp (by omega) (by (first | exact Nat.coprime_one_left _ | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_two).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_three).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_five).2 (by omega) | exact four_cop (by omega))) (by (first | exact nd hp 0 (by omega) (by omega) | exact nd hp 1 (by omega) (by omega) | exact nd hp 2 (by omega) (by omega) | exact nd hp 3 (by omega) (by omega) | exact nd hp 4 (by omega) (by omega)))
-        | exact sp0 1 (by omega) (by (first | exact Nat.coprime_one_left _ | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_two).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_three).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_five).2 (by omega) | exact four_cop (by omega)))
-        | exact sp0 2 (by omega) (by (first | exact Nat.coprime_one_left _ | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_two).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_three).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_five).2 (by omega) | exact four_cop (by omega)))
-        | exact sp0 3 (by omega) (by (first | exact Nat.coprime_one_left _ | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_two).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_three).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_five).2 (by omega) | exact four_cop (by omega)))
-        | exact sp0 4 (by omega) (by (first | exact Nat.coprime_one_left _ | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_two).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_three).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_five).2 (by omega) | exact four_cop (by omega)))
-        | exact sp0 5 (by omega) (by (first | exact Nat.coprime_one_left _ | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_two).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_three).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_five).2 (by omega) | exact four_cop (by omega)))))
+        | exact c_addp hp (by omega) (nd5 hp (by omega))
+        | exact sp 1 hp (by omega) (cm (by omega)) (nd5 hp (by omega))
+        | exact sp 2 hp (by omega) (cm (by omega)) (nd5 hp (by omega))
+        | exact sp 3 hp (by omega) (cm (by omega)) (nd5 hp (by omega))
+        | exact sp 4 hp (by omega) (cm (by omega)) (nd5 hp (by omega))
+        | exact sp0 1 (by omega) (cm (by omega))
+        | exact sp0 2 (by omega) (cm (by omega))
+        | exact sp0 3 (by omega) (cm (by omega))
+        | exact sp0 4 (by omega) (cm (by omega))
+        | exact sp0 5 (by omega) (cm (by omega))))
   · intro r c hr hc
     simp only [gen, row0, row1]
     split_ifs <;>
@@ -127,28 +140,28 @@ theorem gen_ok (p : ℕ) (hp : p.Prime) (h7 : 7 ≤ p) :
       | omega
       | (first
         | exact c_succ (by omega)
-        | exact c_addp hp (by omega) (by (first | exact nd hp 0 (by omega) (by omega) | exact nd hp 1 (by omega) (by omega) | exact nd hp 2 (by omega) (by omega) | exact nd hp 3 (by omega) (by omega) | exact nd hp 4 (by omega) (by omega)))
-        | exact sp 1 hp (by omega) (by (first | exact Nat.coprime_one_left _ | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_two).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_three).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_five).2 (by omega) | exact four_cop (by omega))) (by (first | exact nd hp 0 (by omega) (by omega) | exact nd hp 1 (by omega) (by omega) | exact nd hp 2 (by omega) (by omega) | exact nd hp 3 (by omega) (by omega) | exact nd hp 4 (by omega) (by omega)))
-        | exact sp 2 hp (by omega) (by (first | exact Nat.coprime_one_left _ | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_two).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_three).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_five).2 (by omega) | exact four_cop (by omega))) (by (first | exact nd hp 0 (by omega) (by omega) | exact nd hp 1 (by omega) (by omega) | exact nd hp 2 (by omega) (by omega) | exact nd hp 3 (by omega) (by omega) | exact nd hp 4 (by omega) (by omega)))
-        | exact sp 3 hp (by omega) (by (first | exact Nat.coprime_one_left _ | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_two).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_three).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_five).2 (by omega) | exact four_cop (by omega))) (by (first | exact nd hp 0 (by omega) (by omega) | exact nd hp 1 (by omega) (by omega) | exact nd hp 2 (by omega) (by omega) | exact nd hp 3 (by omega) (by omega) | exact nd hp 4 (by omega) (by omega)))
-        | exact sp 4 hp (by omega) (by (first | exact Nat.coprime_one_left _ | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_two).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_three).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_five).2 (by omega) | exact four_cop (by omega))) (by (first | exact nd hp 0 (by omega) (by omega) | exact nd hp 1 (by omega) (by omega) | exact nd hp 2 (by omega) (by omega) | exact nd hp 3 (by omega) (by omega) | exact nd hp 4 (by omega) (by omega)))
-        | exact sp0 1 (by omega) (by (first | exact Nat.coprime_one_left _ | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_two).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_three).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_five).2 (by omega) | exact four_cop (by omega)))
-        | exact sp0 2 (by omega) (by (first | exact Nat.coprime_one_left _ | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_two).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_three).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_five).2 (by omega) | exact four_cop (by omega)))
-        | exact sp0 3 (by omega) (by (first | exact Nat.coprime_one_left _ | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_two).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_three).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_five).2 (by omega) | exact four_cop (by omega)))
-        | exact sp0 4 (by omega) (by (first | exact Nat.coprime_one_left _ | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_two).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_three).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_five).2 (by omega) | exact four_cop (by omega)))
-        | exact sp0 5 (by omega) (by (first | exact Nat.coprime_one_left _ | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_two).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_three).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_five).2 (by omega) | exact four_cop (by omega))))
+        | exact c_addp hp (by omega) (nd5 hp (by omega))
+        | exact sp 1 hp (by omega) (cm (by omega)) (nd5 hp (by omega))
+        | exact sp 2 hp (by omega) (cm (by omega)) (nd5 hp (by omega))
+        | exact sp 3 hp (by omega) (cm (by omega)) (nd5 hp (by omega))
+        | exact sp 4 hp (by omega) (cm (by omega)) (nd5 hp (by omega))
+        | exact sp0 1 (by omega) (cm (by omega))
+        | exact sp0 2 (by omega) (cm (by omega))
+        | exact sp0 3 (by omega) (cm (by omega))
+        | exact sp0 4 (by omega) (cm (by omega))
+        | exact sp0 5 (by omega) (cm (by omega)))
       | (apply Nat.Coprime.symm; (first
         | exact c_succ (by omega)
-        | exact c_addp hp (by omega) (by (first | exact nd hp 0 (by omega) (by omega) | exact nd hp 1 (by omega) (by omega) | exact nd hp 2 (by omega) (by omega) | exact nd hp 3 (by omega) (by omega) | exact nd hp 4 (by omega) (by omega)))
-        | exact sp 1 hp (by omega) (by (first | exact Nat.coprime_one_left _ | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_two).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_three).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_five).2 (by omega) | exact four_cop (by omega))) (by (first | exact nd hp 0 (by omega) (by omega) | exact nd hp 1 (by omega) (by omega) | exact nd hp 2 (by omega) (by omega) | exact nd hp 3 (by omega) (by omega) | exact nd hp 4 (by omega) (by omega)))
-        | exact sp 2 hp (by omega) (by (first | exact Nat.coprime_one_left _ | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_two).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_three).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_five).2 (by omega) | exact four_cop (by omega))) (by (first | exact nd hp 0 (by omega) (by omega) | exact nd hp 1 (by omega) (by omega) | exact nd hp 2 (by omega) (by omega) | exact nd hp 3 (by omega) (by omega) | exact nd hp 4 (by omega) (by omega)))
-        | exact sp 3 hp (by omega) (by (first | exact Nat.coprime_one_left _ | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_two).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_three).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_five).2 (by omega) | exact four_cop (by omega))) (by (first | exact nd hp 0 (by omega) (by omega) | exact nd hp 1 (by omega) (by omega) | exact nd hp 2 (by omega) (by omega) | exact nd hp 3 (by omega) (by omega) | exact nd hp 4 (by omega) (by omega)))
-        | exact sp 4 hp (by omega) (by (first | exact Nat.coprime_one_left _ | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_two).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_three).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_five).2 (by omega) | exact four_cop (by omega))) (by (first | exact nd hp 0 (by omega) (by omega) | exact nd hp 1 (by omega) (by omega) | exact nd hp 2 (by omega) (by omega) | exact nd hp 3 (by omega) (by omega) | exact nd hp 4 (by omega) (by omega)))
-        | exact sp0 1 (by omega) (by (first | exact Nat.coprime_one_left _ | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_two).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_three).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_five).2 (by omega) | exact four_cop (by omega)))
-        | exact sp0 2 (by omega) (by (first | exact Nat.coprime_one_left _ | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_two).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_three).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_five).2 (by omega) | exact four_cop (by omega)))
-        | exact sp0 3 (by omega) (by (first | exact Nat.coprime_one_left _ | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_two).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_three).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_five).2 (by omega) | exact four_cop (by omega)))
-        | exact sp0 4 (by omega) (by (first | exact Nat.coprime_one_left _ | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_two).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_three).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_five).2 (by omega) | exact four_cop (by omega)))
-        | exact sp0 5 (by omega) (by (first | exact Nat.coprime_one_left _ | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_two).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_three).2 (by omega) | exact (Nat.Prime.coprime_iff_not_dvd Nat.prime_five).2 (by omega) | exact four_cop (by omega)))))
+        | exact c_addp hp (by omega) (nd5 hp (by omega))
+        | exact sp 1 hp (by omega) (cm (by omega)) (nd5 hp (by omega))
+        | exact sp 2 hp (by omega) (cm (by omega)) (nd5 hp (by omega))
+        | exact sp 3 hp (by omega) (cm (by omega)) (nd5 hp (by omega))
+        | exact sp 4 hp (by omega) (cm (by omega)) (nd5 hp (by omega))
+        | exact sp0 1 (by omega) (cm (by omega))
+        | exact sp0 2 (by omega) (cm (by omega))
+        | exact sp0 3 (by omega) (cm (by omega))
+        | exact sp0 4 (by omega) (cm (by omega))
+        | exact sp0 5 (by omega) (cm (by omega))))
 
 /-- The labelings of the paper for `p ∈ {2, 3, 5}`. -/
 def tbl : ℕ → List (List ℕ)
